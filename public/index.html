@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooking To-Do List</title>
+  <meta name="description" content="Generate a personal cooking to-do list: meal plan, grocery list, substitutions, and budget feasibility." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <h1>Cooking To-Do List</h1>
+    <p class="subtitle">Tell us about your day and budget — get a breakfast/lunch/dinner plan, grocery list, substitutions, and a budget check.</p>
+  </header>
+
+  <main id="main-content">
+    <form id="plan-form" aria-describedby="form-error">
+      <fieldset>
+        <legend>Your day</legend>
+
+        <div class="field">
+          <label for="dietaryPreferences">Dietary preferences (optional)</label>
+          <input
+            type="text"
+            id="dietaryPreferences"
+            name="dietaryPreferences"
+            maxlength="200"
+            placeholder="e.g. vegetarian, no nuts, low-carb"
+          />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="budget">Daily grocery budget</label>
+            <input type="number" id="budget" name="budget" min="1" step="0.01" required value="500" />
+          </div>
+          <div class="field">
+            <label for="currency">Currency</label>
+            <input type="text" id="currency" name="currency" maxlength="5" value="INR" required />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="servings">Servings</label>
+            <input type="number" id="servings" name="servings" min="1" max="12" value="1" required />
+          </div>
+          <div class="field">
+            <label for="timeAvailableMinutes">Time available per meal (minutes)</label>
+            <input type="number" id="timeAvailableMinutes" name="timeAvailableMinutes" min="5" max="480" value="45" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pantryItems">Ingredients already at home (optional, comma-separated)</label>
+          <textarea id="pantryItems" name="pantryItems" rows="2" placeholder="e.g. rice, onions, eggs"></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="submit-btn">Generate my plan</button>
+      <p id="form-error" class="error" role="alert"></p>
+    </form>
+
+    <section id="results" aria-live="polite" aria-busy="false">
+      <p id="status-message" class="status-message"></p>
+
+      <div id="results-content" hidden>
+        <section aria-labelledby="meals-heading">
+          <h2 id="meals-heading">Today's meals</h2>
+          <div class="meal-grid" id="meals-grid"></div>
+        </section>
+
+        <section aria-labelledby="grocery-heading">
+          <h2 id="grocery-heading">Grocery list</h2>
+          <table id="grocery-table">
+            <caption class="visually-hidden">Grocery list with quantities and estimated cost</caption>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Est. cost</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section aria-labelledby="substitutions-heading">
+          <h2 id="substitutions-heading">Substitutions</h2>
+          <ul id="substitutions-list"></ul>
+        </section>
+
+        <section aria-labelledby="budget-heading">
+          <h2 id="budget-heading">Budget feasibility</h2>
+          <p id="budget-summary"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
